@@ -2,7 +2,7 @@
 
 # dsh-apr
 
-**A host-only DeepSeek Harness (DSH) plugin for operating a local Agent Production Runtime (APR) runtime.**
+**A host-only DeepSeek Harness (DSH) operator entry for APR (Agent Production Runtime), officially positioned as a rolling-scheduled Headless Agent runtime.**
 
 [![CI](https://github.com/Lloydly007/dsh-apr/actions/workflows/ci.yml/badge.svg)](https://github.com/Lloydly007/dsh-apr/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/Lloydly007/dsh-apr)](https://github.com/Lloydly007/dsh-apr/releases)
@@ -10,7 +10,9 @@
 [![DSH](https://img.shields.io/badge/DSH-0.3.x-4D6BFE.svg)](https://github.com/Lloydly007/dsh-apr)
 [![APR](https://img.shields.io/badge/APR-v0.1.0-0f766e.svg)](https://github.com/Lloydly007/agent-production-runtime)
 
-dsh-apr exposes APR as six tools inside DSH. It does not reimplement the scheduler, open APR's SQLite database directly, or copy production state into DSH sessions. It launches the installed apr CLI with fixed subcommands and returns compact summaries to the agent.
+dsh-apr exposes APR as six tools inside DSH. APR's official product positioning is a **rolling-scheduled Headless Agent runtime**: a durable control plane keeps scheduling non-interactive Headless workers and an external Supervisor runs successive bounded Host epochs. This plugin is the DSH operator entry for that runtime, **not the scheduler and not a Headless worker**: it does not reimplement scheduling, open APR's SQLite database directly, or copy production state into DSH sessions. It launches the installed apr CLI with fixed subcommands and returns compact summaries to the agent.
+
+> Positioning note: rolling refill, multi-epoch continuation and Headless backends live in APR core. Long-running rolling production is driven by external apr supervise. dsh-apr only lets you inspect, submit to and control that runtime from a DSH session.
 
 > In one line: **APR owns scheduling and state; DSH owns interaction and summaries.**
 
@@ -35,7 +37,7 @@ dsh-apr exposes APR as six tools inside DSH. It does not reimplement the schedul
 - **Small permission surface.** Fixed subcommands are launched with an argument array, never through a shell. There is no credential or token handling.
 - **Controlled session interaction.** Run long-lived production with apr supervise outside DSH. Inside DSH, use read-only summaries, bounded submissions, pause/resume, one bounded epoch, and integrity checks.
 
-It does **not**: start or supervise APR, install APR core, configure model credentials, edit task rows directly, or provide a browser panel.
+It does **not**: start or supervise APR, install APR core, configure model credentials, edit task rows directly, provide a browser panel, or execute model tasks in place of APR's Headless backend.
 
 ## How it works
 
@@ -175,7 +177,7 @@ Use apr_run_epoch max_seconds=15 exit_when_idle=true and summarize the result.
 Use apr_control action=stop reason=maintenance to request Supervisor drain (requires an external Supervisor).
 ~~~
 
-For long-running production, run apr supervise outside DSH. Do not treat apr_run_epoch as a daemon.
+For long-running production, run apr supervise outside DSH so the Supervisor keeps driving bounded Host epochs and rolling refill. Do not treat apr_run_epoch as a daemon. This plugin only observes and controls that runtime.
 
 ## Safety and known limits
 
@@ -186,7 +188,7 @@ For long-running production, run apr supervise outside DSH. Do not treat apr_run
 - stop only asks a running Supervisor to drain and exit. Without a Supervisor it leaves a request file and does not stop a foreground apr run.
 - Host tools only: no browser UI, sidebar or client bundle, and no UI screenshots.
 - Not verified: a model-issued tool call inside a configured DSH model session, visual rendering in the DSH UI, or DSH versions other than 0.3.0-rc.3. See [TESTING.en.md](TESTING.en.md) or [Chinese verification record](TESTING.md).
-- v0.1.0 is an initial release. APR itself is a research prototype / runnable MVP, not a multi-host HA production platform.
+- v0.1.0 is an initial release. APR's official positioning is a rolling-scheduled Headless Agent runtime, but real Headless model end-to-end and long-running rolling validation remain pending; treat it as a reference implementation / runnable MVP, not a multi-host HA production platform.
 
 ## Troubleshooting
 

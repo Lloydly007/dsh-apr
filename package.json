@@ -1,7 +1,7 @@
 {
   "name": "dsh-apr",
   "version": "0.1.0",
-  "description": "Operate a configured local Agent Production Runtime (APR) from DeepSeek Harness: status, reports, integrity checks, task submission, control actions, and bounded run epochs through the installed apr CLI.",
+  "description": "DeepSeek Harness operator entry for APR, the rolling-scheduled Headless Agent runtime: status, reports, integrity checks, task submission, control actions, and bounded epochs through the installed apr CLI.",
   "type": "module",
   "exports": {
     ".": "./index.js",

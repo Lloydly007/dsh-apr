@@ -2,7 +2,7 @@
 
 # dsh-apr
 
-**在 DeepSeek Harness（DSH）中操作本地 Agent Production Runtime（APR）运行时的 Host 插件。**
+**在 DeepSeek Harness（DSH）中操作 APR（Agent Production Runtime）——正式定位为「滚动调度 Headless Agent 运行时」——的 Host 操作入口。**
 
 [![CI](https://github.com/Lloydly007/dsh-apr/actions/workflows/ci.yml/badge.svg)](https://github.com/Lloydly007/dsh-apr/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/Lloydly007/dsh-apr)](https://github.com/Lloydly007/dsh-apr/releases)
@@ -10,7 +10,9 @@
 [![DSH](https://img.shields.io/badge/DSH-0.3.x-4D6BFE.svg)](https://github.com/Lloydly007/dsh-apr)
 [![APR](https://img.shields.io/badge/APR-v0.1.0-0f766e.svg)](https://github.com/Lloydly007/agent-production-runtime)
 
-dsh-apr 把 APR 暴露成 DSH 里的六个工具。它不重写调度器，不直接读写 APR 的 SQLite 数据库，也不把生产状态复制进 DSH 会话；它只是启动已安装的 apr CLI，把固定子命令的参数和精简摘要交回给 Agent。
+dsh-apr 把 APR 暴露成 DSH 里的六个工具。APR 的正式产品定位是**滚动调度 Headless Agent 运行时**：由持久控制面滚动调度无界面的 Headless Worker，外部 Supervisor 接续有界 Host epoch。本插件是这个运行时的 DSH 操作入口，**不是调度器，也不是 Headless Worker**：它不重写调度逻辑，不直接读写 APR 的 SQLite 数据库，也不把生产状态复制进 DSH 会话；它只是启动已安装的 apr CLI，把固定子命令的参数和精简摘要交回给 Agent。
+
+> 产品定位关系：滚动补位、多 epoch 接续和 Headless 后端都在 APR 核心中；长期滚动运行由外部 apr supervise 驱动。dsh-apr 只负责让你在 DSH 会话中查看、提交和控制该运行时。
 
 > 一句话：**调度与状态归 APR，交互与摘要归 DSH。**
 
@@ -35,7 +37,7 @@ dsh-apr 把 APR 暴露成 DSH 里的六个工具。它不重写调度器，不�
 - **最小权限面**：固定子命令、参数数组启动、不经过 Shell；没有账号、Token、密钥搬运逻辑。
 - **可控的会话体验**：长生产用外部 apr supervise；会话里只做查询、提交、暂停/恢复、有界 epoch 与完整性检查。
 
-它**不负责**：启动或守护 APR Supervisor、安装 APR 核心、配置模型凭据、直接修改任务数据库、提供浏览器面板。
+它**不负责**：启动或守护 APR Supervisor、安装 APR 核心、配置模型凭据、直接修改任务数据库、提供浏览器面板，也不代替 APR 的 Headless 后端执行模型任务。
 
 ## 工作原理
 
@@ -175,7 +177,7 @@ dsh plugin --profile desktop add https://github.com/Lloydly007/dsh-apr/releases/
 用 apr_control action=stop reason=maintenance 请求 Supervisor 停止（需要外部 Supervisor 在运行）。
 ~~~
 
-对于长期生产，在 DSH 外部运行 apr supervise；不要让会话里的 apr_run_epoch 变成长期守护进程。
+对于长期生产，在 DSH 外部运行 apr supervise，让 Supervisor 持续驱动有界 Host epoch 和滚动补位；不要让会话里的 apr_run_epoch 变成长期守护进程。插件只负责观察和控制这套运行时。
 
 ## 安全边界与已知限制
 
@@ -186,7 +188,7 @@ dsh plugin --profile desktop add https://github.com/Lloydly007/dsh-apr/releases/
 - stop 只请求运行中的 Supervisor 排空后退出；无 Supervisor 时只产生请求文件，不会停止任何正在前台运行的 apr run。
 - 只提供 Host 工具，无浏览器 UI、侧栏或客户端 bundle；没有 UI 截图。
 - 未验证：模型驱动的 DSH 会话内实际工具调用、DSH UI 视觉呈现、DSH 0.3.0-rc.3 之外的版本。详见 [开发与验证](TESTING.md) 或 [English verification](TESTING.en.md)。
-- 当前为 v0.1.0 初始版本；APR 仍是研究原型/可运行 MVP，不适合直接宣称多机高可用生产基础设施。
+- 当前为 v0.1.0 初始版本；APR 的正式定位是滚动调度 Headless Agent 运行时，但真实 Headless 模型端到端与长期滚动验证尚待完成，目前是参考实现/可运行 MVP，不适合直接宣称多机高可用生产基础设施。
 
 ## 故障排查
 
