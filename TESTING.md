@@ -33,6 +33,8 @@ Executed tests/real-apr.integration.mjs against a disposable APR runtime (mock E
 
 Performed in a fresh temporary HOME/DSH_HOME and a profile initialized from the default headless template (bundled pnpm 11.28.5 used through a temporary shim because direct CLI launch had no pnpm on PATH):
 - dsh plugin --profile headless add D:/dsh-apr exited 0; profile package.json gained dependency dsh-apr (link) and bundle dsh-apr;
+- dsh plugin --profile headless add github:Lloydly007/dsh-apr exited 0 in another clean temporary profile; pnpm downloaded and installed dsh-apr 0.1.0 from GitHub and added it to the headless bundle list;
+- dsh plugin --profile headless add https://github.com/Lloydly007/dsh-apr/releases/download/v0.1.0/dsh-apr-0.1.0.tgz exited 0 in a third clean temporary profile and installed the prebuilt release tarball;
 - dsh --profile headless --dump-config showed the inserted dsh-apr row with defaults (aprCommand=apr, aprArgsPrefix=[], configPath='', maxOutputChars=12000);
 - dsh --profile headless --json ... booted the Host, created a session, and reached the model call, where it exited with the expected MISSING_CREDENTIAL (no credentials were configured or copied). No plugin load/boot error was observed.
 
