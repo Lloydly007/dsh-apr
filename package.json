@@ -16,9 +16,10 @@
     "locale/*.json",
     "assets/icon-180.png",
     "README.md",
-    "README.zh-CN.md",
-    "LICENSE",
-    "TESTING.md"
+    "README.en.md",
+    "TESTING.md",
+    "TESTING.en.md",
+    "LICENSE"
   ],
   "keywords": [
     "deepseek-harness",

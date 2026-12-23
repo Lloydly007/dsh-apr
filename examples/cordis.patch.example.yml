@@ -1,0 +1,8 @@
+# Example override for your DSH profile's cordis.patch.yml.
+# Copy the row below into that file and set configPath to your APR config.
+- id: dsh-apr
+  config:
+    configPath: D:/APR/examples/configs/kb_mock.json
+    aprCommand: apr
+    aprArgsPrefix: []
+    maxOutputChars: 12000

@@ -1,0 +1,13 @@
+[
+  {
+    "dedup_key": "demo:1",
+    "task_type": "echo",
+    "role": "worker",
+    "backend": "mock",
+    "input": {
+      "value": 1,
+      "logical_key": "demo:1",
+      "delay_ms": 15
+    }
+  }
+]
