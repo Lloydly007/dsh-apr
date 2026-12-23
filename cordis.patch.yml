@@ -1,0 +1,9 @@
+# dsh-apr bundle patch: insert the host-only APR operations plugin.
+- insert:
+    - id: dsh-apr
+      name: 'dsh-apr'
+      config:
+        aprCommand: 'apr'
+        aprArgsPrefix: []
+        configPath: ''
+        maxOutputChars: 12000

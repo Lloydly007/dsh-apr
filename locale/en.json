@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "APR production runtime",
+    "description": "Operate a configured local Agent Production Runtime (APR): inspect status, reports and integrity, submit tasks, control pause/stop, and run bounded epochs through the installed apr CLI."
+  }
+}

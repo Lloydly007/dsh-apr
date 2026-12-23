@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "APR 生产运行时",
+    "description": "操作已配置的本地 Agent Production Runtime（APR）：通过已安装的 apr CLI 查看状态、报告与完整性，提交任务，控制暂停/停止，并运行有界 epoch。"
+  }
+}
